@@ -4,22 +4,26 @@ import { routing } from '@/i18n/routing';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { ThemeProvider } from '@/components/theme-provider';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Inter, Outfit } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import '../globals.css';
-import Header from '@/components/layout/header';
-import Footer from '@/components/layout/footer';
 import Script from 'next/script';
+import { OSProvider, PRE_PAINT_SCRIPT } from '@/components/os/os-provider';
+import { OSChrome } from '@/components/os/os-chrome';
+import { Wallpaper } from '@/components/os/wallpaper';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const body = Inter({
+  variable: '--font-body',
   subsets: ['latin'],
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const display = Outfit({
+  variable: '--font-display',
   subsets: ['latin'],
+  weight: ['200', '300', '500', '600'],
+  display: 'swap',
 });
 
 const BASE_URL = 'https://jeg-dev.com';
@@ -43,19 +47,19 @@ export default async function Layout({
     '@type': 'Person',
     name: 'Ezequiel Grigolatto',
     url: BASE_URL,
-    image: `${BASE_URL}/images/avatar/avatar.png`,
+    image: `${BASE_URL}/images/avatar/my-avatar.png`,
     sameAs: [
       'https://www.linkedin.com/in/ezequiel-grigolatto/',
       'https://github.com/Ezegrigolatto',
     ],
-    jobTitle: 'Software Engineer',
+    jobTitle: 'AI Engineer · Full-Stack Developer',
     worksFor: {
       '@type': 'Organization',
-      name: 'Freelance / Employed / Remote Work / Full-time',
+      name: 'Megafy',
     },
     description:
-      'Ezequiel Grigolatto is a software engineer with a passion for building modern web applications and creating engaging digital experiences.',
-    knowsAbout: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Frontend Development'],
+      'Ezequiel Grigolatto is an AI Engineer and Full-Stack Developer building production AI systems (LLM agents, RAG, document analysis, computer vision on AWS) and React/Next.js products.',
+    knowsAbout: ['LLM agents', 'RAG', 'MCP', 'Computer vision', 'AWS', 'Python', 'TypeScript', 'React', 'Next.js'],
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': BASE_URL,
@@ -76,10 +80,13 @@ export default async function Layout({
             })(window,document,'script','dataLayer','GTM-5MW538FK');
           `}
         </Script>
+        <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
+        <noscript>
+          <style>{'.lockscreen{display:none!important}'}</style>
+        </noscript>
         <link rel="icon" href="/favicon.ico" />
-        <meta name="theme-color" content="#000000" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <meta name="theme-color" content="#05060a" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#eef1f7" media="(prefers-color-scheme: light)" />
         <meta name="keywords" content={t('keywords')} />
         <meta name="author" content="Ezequiel Grigolatto" />
         <meta name="robots" content="index, follow" />
@@ -89,7 +96,7 @@ export default async function Layout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${body.variable} ${display.variable} antialiased`}
         suppressHydrationWarning
       >
         <noscript>
@@ -107,9 +114,11 @@ export default async function Layout({
           disableTransitionOnChange
         >
           <NextIntlClientProvider>
-            <Header />
-            {children}
-            <Footer />
+            <OSProvider>
+              <Wallpaper />
+              {children}
+              <OSChrome />
+            </OSProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
         <Analytics />
@@ -146,7 +155,7 @@ export async function generateMetadata({
       siteName: 'jeg-dev.com',
       images: [
         {
-          url: `${BASE_URL}/images/avatar/avatar.png`,
+          url: `${BASE_URL}/images/avatar/my-avatar.png`,
           width: 1200,
           height: 630,
           alt: t('title'),
@@ -159,7 +168,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: t('title'),
       description: t('description'),
-      images: [`${BASE_URL}/images/avatar/avatar.png`],
+      images: [`${BASE_URL}/images/avatar/my-avatar.png`],
     },
     alternates: {
       canonical: canonicalUrl,
