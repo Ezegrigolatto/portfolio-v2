@@ -1,0 +1,630 @@
+[
+  {
+    "title": "Transport AI Suite",
+    "description": "Automatización con IA para una de las mayores empresas de transporte de Argentina: encomiendas, contabilidad, ventas, recursos y documentos.",
+    "full_description": "Desarrollada en Megafy para una de las mayores empresas de transporte de Argentina, esta suite automatiza operaciones clave de gestión de encomiendas, contabilidad, ventas, recursos y documentos. Integraciones orientadas a eventos (webhooks de cambio de estado y tracking en tiempo real) procesan millones de transacciones de encomiendas por mes, mientras pipelines de análisis de documentos con IA leen boletas de depósito bancario, actas de retención de vehículos e informes de inspección de camiones. Asistentes RAG permiten consultar años de datos históricos en lenguaje natural.",
+    "images": [],
+    "start_date": "Mayo de 2026",
+    "end_date": "Actualidad",
+    "challenges": "Un entorno regulado sobre una plataforma low-code (Mendix) donde el desarrollo drag-and-drop era lento y difícil de mantener. Procesar millones de transacciones mensuales de forma confiable y convertir documentos escaneados heterogéneos en datos estructurados y auditables.",
+    "long_role_explanation": "Ascendido a AI Adoption Leader a los dos meses, lidero a un equipo de 10–12 desarrolladores en un flujo de trabajo asistido por IA (Claude, Codex, servidores MCP y skills de agentes propias) que reemplazó el desarrollo manual en Mendix y multiplicó la velocidad de entrega al menos por 5. Reemplacé la UI nativa de Mendix por widgets propios en React/TypeScript, migré la lógica de negocio de microflows a Java Actions para que la mantengan tanto agentes de IA como personas, y construí los pipelines de análisis de documentos y los asistentes RAG.",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Python",
+      "Java",
+      "AWS",
+      "PostgreSQL",
+      "Mendix",
+      "Claude",
+      "Codex",
+      "MCP"
+    ],
+    "slug": "transport-ai-suite"
+  },
+  {
+    "title": "Real Visión",
+    "description": "Plataforma cloud que clasifica fotos de eventos deportivos por número de dorsal y reconocimiento facial, con una tienda donde los corredores compran sus fotos.",
+    "full_description": "Real Visión clasifica automáticamente miles de fotos de eventos deportivos por número de dorsal y reconocimiento facial. Un pipeline en AWS con GPU procesa un evento de 30.000 fotos en 4,5 horas con ~95% de precisión, reemplazando un proceso manual de ~8 horas. Luego los corredores se buscan y compran sus fotos en una tienda en React alojada en AWS Amplify.",
+    "images": [],
+    "start_date": "Septiembre de 2026",
+    "end_date": "Noviembre de 2026",
+    "challenges": "Llevar a producción un producto completo de visión por computadora en dos meses. Diseñar un pipeline que escale a decenas de miles de fotos por evento en instancias con GPU manteniendo los costos bajo control, y lograr que la búsqueda sea rápida y precisa para los corredores.",
+    "long_role_explanation": "Como AI & Cloud Engineer freelance diseñé y construí toda la plataforma: el pipeline de procesamiento en AWS (S3, EC2 con GPU, Lambda) para detección de dorsales y reconocimiento facial, y la tienda en React/TypeScript sobre AWS Amplify. Usé agentes de código con IA, MCP y skills propias para acelerar la entrega de frontend, backend e infraestructura.",
+    "technologies": [
+      "Python",
+      "TypeScript",
+      "React",
+      "AWS S3",
+      "AWS EC2 (GPU)",
+      "AWS Lambda",
+      "AWS Amplify",
+      "Computer Vision"
+    ],
+    "slug": "real-vision"
+  },
+  {
+    "title": "Innova FAM",
+    "description": "Plataforma de gestión de personal y proyectos para compañias mineras",
+    "full_description": "Innova FAM es una plataforma web diseñada para optimizar la gestión de personal y proyectos en el sector minero. La plataforma centraliza la información de los empleados, sus habilidades, disponibilidad y asignaciones a proyectos específicos. Además, permite a los gerentes planificar y coordinar las actividades del equipo de manera eficiente, facilitando la gestión de certificaciones y capacitaciones, así como el seguimiento del progreso de los proyectos. Con Innova FAM, las empresas mineras pueden mejorar la productividad, reducir costos y garantizar el cumplimiento de los estándares de seguridad y calidad en sus operaciones.",
+    "images": [
+      {
+        "url": "/images/fam/fam-1.png",
+        "alt": "Innova FAM image 1"
+      },
+      {
+        "url": "/images/fam/fam-2.png",
+        "alt": "Innova FAM image 2"
+      },
+      {
+        "url": "/images/fam/fam-3.png",
+        "alt": "Innova FAM image 3"
+      },
+      {
+        "url": "/images/fam/fam-4.png",
+        "alt": "Innova FAM image 4"
+      },
+      {
+        "url": "/images/fam/fam-5.png",
+        "alt": "Innova FAM image 5"
+      },
+      {
+        "url": "/images/fam/fam-6.png",
+        "alt": "Innova FAM image 6"
+      },
+      {
+        "url": "/images/fam/fam-7.png",
+        "alt": "Innova FAM image 7"
+      }
+    ],
+    "start_date": "Febrero de 2026",
+    "end_date": "Marzo de 2026",
+    "challenges": "Adaptación de un template web preexistente a las necesidades del cliente. Integración con un backend desarrollado en Python para la gestión de usuarios, proyectos, certificaciones, roles, backOffice, etc.",
+    "long_role_explanation": "Estuve a cargo del desarrollo del frontend de la plataforma, adaptando un template web preexistente, gestionando la integración con el backend, estados globales, multiples CRUDs, tablas paginadas, gráficos, etc. Trabajé infiriendo tipados a partir de lambdas y modelos desarrollados en Phyton.",
+    "technologies": [
+      "Next.js",
+      "Typescript",
+      "TailwindCSS",
+      "AWS",
+      "React-table",
+      "React-hook-forms",
+      "Zustand"
+    ],
+    "slug": "innova-fam"
+  },
+  {
+    "title": "RRHH-Compliance",
+    "description": "Plataforma de consultoria de Recursos Humanos y Compliance asistida por inteligencia artificial",
+    "full_description": "RRHH-Compliance es una plataforma de consultoría de Recursos Humanos y Compliance que utiliza inteligencia artificial para analizar situaciones laborales y brindar asesoramiento en base a documentos legales y normativas que pueden ir desde leyes locales, convenios colectivos y/o reglamentos internos. La plataforma también permite llevar un registro y seguimiento de casos, documentos y cumplimientos para facilitar la gestión de los mismos y la toma de decisiones informadas por parte de los usuarios.",
+    "images": [
+      {
+        "url": "/images/rrhh-compliance/rrhh-compliance-1.png",
+        "alt": "RRHH-Compliance image 1"
+      },
+      {
+        "url": "/images/rrhh-compliance/rrhh-compliance-2.png",
+        "alt": "RRHH-Compliance image 2"
+      },
+      {
+        "url": "/images/rrhh-compliance/rrhh-compliance-3.png",
+        "alt": "RRHH-Compliance image 3"
+      },
+      {
+        "url": "/images/rrhh-compliance/rrhh-compliance-4.png",
+        "alt": "RRHH-Compliance image 4"
+      },
+      {
+        "url": "/images/rrhh-compliance/rrhh-compliance-5.png",
+        "alt": "RRHH-Compliance image 5"
+      },
+      {
+        "url": "/images/rrhh-compliance/rrhh-compliance-6.png",
+        "alt": "RRHH-Compliance image 6"
+      },
+      {
+        "url": "/images/rrhh-compliance/rrhh-compliance-7.png",
+        "alt": "RRHH-Compliance image 7"
+      }
+    ],
+    "start_date": "Febrero de 2026",
+    "end_date": "Abril de 2026",
+    "challenges": "Propuesta de stack tecnológico y arquitectura, maquetado de componentes, desarrollo de un agente de inteligencia artificial capaz de analizar documentos legales y brindar asesoramiento en base a los mismos.",
+    "long_role_explanation": "Me encargué de proponer el stack tecnológico y la arquitectura del proyecto basandome en los requerimientos solicitados. Desarrollé el frontend de la plataforma utilizando ShadCn, una libreria de componentes prearmados, y TailwindCSS para la personalización de dichos componentes. Además, desarrollé un agente de inteligencia artificial utilizando la API de OpenAI, conectandola a la UI también construida desde cero en base a los estándares sugeridos por Vercel para agentes AI.",
+    "technologies": [
+      "Next.js",
+      "Typescript",
+      "TailwindCSS",
+      "ShadCn",
+      "OpenAI API"
+    ],
+    "slug": "rrhh-compliance"
+  },
+  {
+    "title": "Feelix AI",
+    "description": "Feelix AI es el asistente que trabaja por vos aun cuando no estas disponible.",
+    "full_description": "Feelix AI es un asistente que te permite estar presente incluso cuando no estás disponible. Con Feelix AI, puedes programar respuestas automáticas mediante agentes de inteligencia artificial que puedes activar cuando lo necesites. Feelix AI combina el poder de la inteligencia artificial con la solidez de la API de META para whatsapp, permitiéndote crear templates personalizados y asignarlos a disparadores específicos. ¿Alguien pregunta por ofertas de ropa? El agente responde con un carrusel de imágenes y links a los productos. ¿Alguien pregunta por el horario de atención de tu negocio? El agente responde con un mensaje personalizado. Con Feelix AI, puedes mantener una comunicación constante y efectiva con tus clientes, incluso cuando no estás disponible.",
+    "images": [
+      {
+        "url": "/images/feelix-ai/feelix-ai-1.png",
+        "alt": "Feelix AI image 1"
+      },
+      {
+        "url": "/images/feelix-ai/feelix-ai-2.png",
+        "alt": "Feelix AI image 2"
+      },
+      {
+        "url": "/images/feelix-ai/feelix-ai-3.png",
+        "alt": "Feelix AI image 3"
+      },
+      {
+        "url": "/images/feelix-ai/feelix-ai-4.png",
+        "alt": "Feelix AI image 4"
+      },
+      {
+        "url": "/images/feelix-ai/feelix-ai-5.png",
+        "alt": "Feelix AI image 5"
+      },
+      {
+        "url": "/images/feelix-ai/feelix-ai-6.png",
+        "alt": "Feelix AI image 6"
+      }
+    ],
+    "start_date": "Enero de 2026",
+    "end_date": "Marzo de 2026",
+    "challenges": "Entender código preexistente, proponer mejoras viendo el producto en funcionamiento, desarrollar nuevos features y corregir bugs.",
+    "long_role_explanation": "El producto ya estaba en una etapa casi lista para funcionar como MVP. Me encargué de desarrollar algunas de las funcionalidades pendientes para el lanzamiento, corregir bugs críticos, terminar features que estaban incompletas. El cambio mas importante que realicé fue refactorizar todo el proyecto para prepararlo para escalar desde el punto de vista técnico. Esto incluyó la implementación de una arquitectura más modular, la introducción de patrones de diseño para mejorar la mantenibilidad del código, refactoring de estilos y CSS para ser consistentes a través de toda la plataforma, modernizar la UI, aprovechar mejor los espacios y facilitar la lectura de código.",
+    "technologies": [
+      "React",
+      "Javascript",
+      "TailwindCSS",
+      "CSS",
+      "META API",
+      "Recharts"
+    ],
+    "slug": "feelix-ai"
+  },
+  {
+    "title": "Junglytics",
+    "description": "Junglytics es una plataforma de análisis de datos para vendedores de Amazon. Permite visualizar métricas clave y optimizar la rentabilidad de productos FBA.",
+    "full_description": "Junglytics es una herramienta web orientada a vendedores de Amazon. La plataforma centraliza y visualiza datos clave de ventas, costos, comisiones, inventario y rentabilidad, permitiendo tomar decisiones basadas en métricas a lo largo del tiempo. Entre sus funcionalidades se incluyen dashboards financieros, reportes detallados de productos y herramientas para optimizar el desempeño de cada ítem en el marketplace. Su objetivo es facilitar la gestión operativa y estratégica del negocio dentro del ecosistema de Amazon",
+    "images": [
+      {
+        "url": "/images/junglytics/junglytics-1.png",
+        "alt": "Junglytics image 1"
+      },
+      {
+        "url": "/images/junglytics/junglytics-2.png",
+        "alt": "Junglytics image 2"
+      },
+      {
+        "url": "/images/junglytics/junglytics-3.png",
+        "alt": "Junglytics image 3"
+      }
+    ],
+    "start_date": "Febrero de 2022",
+    "end_date": "Diciembre de 2022",
+    "challenges": "Integración de multiples y variados tipos de datos, dashboards interactivos, tablas de datos, gráficos, estadisticas y reportes. Integración con APIs de terceros, autenticación y gestión de usuarios basada en roles.",
+    "long_role_explanation": "Me encargué del desarrollo frontend con React, generando una interfaz visual basada en un diseño predefinido via Figma. Implementé la lógica de negocio brindada por los clientes y estuve a cargo de la implementacion de multiples tipos de graficos, tablas e informacion visual clave para el usuario.",
+    "technologies": [
+      "React",
+      "AWS",
+      "MaterialUI",
+      "Styled Components",
+      "Typescript",
+      "Recharts"
+    ],
+    "slug": "junglytics"
+  },
+  {
+    "title": "Nicer",
+    "description": "Un ecosistema completo para la gestión de viajes. Gestiona itinerarios, pagos, reservas y manten comunicación con los viajeros todo en un mismo sitio.",
+    "full_description": "Nicer se define a si misma como el futuro de los viajes, se trata de una plataforma que brinda a los travel advisors multiples herramientas para gestionar viajes de manera eficiente y personalizada, incluyendo un sistema de gestión de itinerarios, pagos, reservas y comunicación con los viajeros. Un ecosistema todo en uno que invluye multiples sitios web como lo son su portal de advisors, landing page, blog de learning, plataforma de booking, itinerario público y hasta su propia aplicacion nativa para los travelers.",
+    "images": [
+      {
+        "url": "/images/nicer/nicer-2.png",
+        "alt": "Nicer image 2"
+      },
+      {
+        "url": "/images/nicer/nicer-1.png",
+        "alt": "Nicer image 1"
+      },
+      {
+        "url": "/images/nicer/nicer-3.png",
+        "alt": "Nicer image 3"
+      }
+    ],
+    "start_date": "Abril de 2024",
+    "end_date": "Agosto de 2025",
+    "challenges": "Integración de múltiples APIs de terceros, integracion de un CMS, integración de pagos, gestion de itinerarios complejos y multiples reglas de negocio. Tambien construimos nuestra propia libreria de componentes para el desarrollo frontend.",
+    "long_role_explanation": "Estuve a cargo del desarrollo y mantenimiento del frontend de los multiples sitios web y la aplicación nativa, así como de la integración con las APIs de terceros y herramientas de IA como rephrasing de texto acorde al contexto del viajero, y la sugerencia de actividades, hoteles, restaurants a traves de una interfaz de agente IA  que tiene contexto sobre las preferencias del traveler, budget, cantidad de personas y duración del viaje. Actualmente coexisten 5 sitios webs diferentes y una aplicacion mobile en las cuales trabajé junto a un desarrollador frontend / diseñador y un backend developer. </br> </br> Los diferentes sitios web son: </br> </br> - Landing page y pagina de campañas de marketing. </br> - Portal de advisors donde los travel advisors pueden gestionar viajes, itinerarios, pagos, reservaciones y comunicarse con los viajeros a través de un chat propio. </br> - Itinerario público donde los viajeros pueden ver su itinerario rapidamente sin necesidad de loguearse a su cuenta. </br> - Blog de learning, desarrollado con un CMS Headless, este sitio permite hacer training a los travel advisors que se sumen a la plataforma. </br> - Plataforma de booking, donde los viajeros pueden hacer reservas por si mismos sin necesidad de un travel advisor. </br> - Aplicación nativa para los viajeros, donde pueden ver su itinerario, comunicarse con su travel advisor y gestionar su perfil, su información relevante y realizar los pagos correspondientes. </br> </br>",
+    "technologies": [
+      "React",
+      "React Native",
+      "Next.js",
+      "Sass",
+      "AWS",
+      "Vite",
+      "Styled Components",
+      "Contentful",
+      "TailwindCSS",
+      "Typescript",
+      "Stripe"
+    ],
+    "slug": "nicer"
+  },
+  {
+    "title": "1816 | Economía y Estrategia",
+    "description": "La consultora 1816 | Economía y Estrategia es una firma argentina especializada en análisis macroeconómico y financiero.",
+    "full_description": "1816 se destaca por el uso intensivo de herramientas de Big Data para proveer informes detallados y asesoramiento técnico a inversores institucionales, empresas y entidades del sistema financiero. Su objetivo principal es brindar herramientas basadas en datos para comprender el contexto económico argentino y regional, evaluar riesgos y tomar decisiones informadas.",
+    "images": [
+      {
+        "url": "/images/1816/1816-1.png",
+        "alt": "1816 image 1"
+      },
+      {
+        "url": "/images/1816/1816-2.png",
+        "alt": "1816 image 2"
+      },
+      {
+        "url": "/images/1816/1816-3.png",
+        "alt": "1816 image 3"
+      },
+      {
+        "url": "/images/1816/1816-4.png",
+        "alt": "1816 image 4"
+      }
+    ],
+    "start_date": "Mayo de 2023",
+    "end_date": "Septiembre de 2023",
+    "challenges": "Principalmente tratar de comprender la lógica de negocio y la forma en la que los datos eran utilizados para generar reportes y graficos. Ademas, tomar un proyecto que ya estaba en marcha y adaptarme a la forma de trabajo del equipo en tiempos acotados.",
+    "long_role_explanation": "Inicialmente me uní al proyecto para cubrir un periodo vacacional, pero luego debido al buen desempeño y a la rapida adaptacion al equipo continué trabajando como desarrollador frontend por un periodo mas largo. Durante mi tiempo allí, trabajé en la creación de herramientas de análisis y visualización de instrumentos financieros, así como en la implementación e integración de gráficos y dashboards interactivos.",
+    "technologies": [
+      "React",
+      "MaterialUI",
+      "Styled Components",
+      "Typescript"
+    ],
+    "slug": "1816"
+  },
+  {
+    "title": "Trac",
+    "description": "TRAC es una plataforma todo-en-uno para artistas que combina distribución musical, Web3 y venta de merchandising sin inventario.",
+    "full_description": "TRAC es una startup de tecnología musical con sede en Los Ángeles. Su objetivo es empoderar a artistas independientes mediante una plataforma que integra distribución musical, venta de merchandising personalizado y herramientas de monetización basadas en tecnologías Web3. Con TRAC, los artistas pueden lanzar su música en más de 40 plataformas de streaming, gestionar pagos en USD o criptomonedas, y crear tokens únicos para incentivar la participación de sus fans. La plataforma también ofrece páginas personalizadas para cada artista, facilitando la conexión directa con su audiencia y la gestión de su marca personal.",
+    "images": [
+      {
+        "url": "/images/trac/trac-1.png",
+        "alt": "Trac image 1"
+      },
+      {
+        "url": "/images/trac/trac-2.png",
+        "alt": "Trac image 2"
+      },
+      {
+        "url": "/images/trac/trac-3.png",
+        "alt": "Trac image 3"
+      },
+      {
+        "url": "/images/trac/trac-4.png",
+        "alt": "Trac image 4"
+      },
+      {
+        "url": "/images/trac/trac-5.png",
+        "alt": "Trac image 5"
+      }
+    ],
+    "start_date": "Abril de 2022",
+    "end_date": "Abril de 2023",
+    "challenges": "Trabajar con un equipo de desarrollo numeroso, con diferentes husos horarios y con un producto en constante evolución. Cuando me uní al equipo, la plataforma ya estaba en desarrollo, por lo que tuve que adaptarme rápidamente a la lógica de negocio y a la forma de trabajo del equipo. Además, el producto estaba en constante evolución, lo que requería una rápida adaptación a los cambios y una buena comunicación con el equipo. Tecnicamente, el desafío fue trabajar con un stack de tecnologías que no conocía, lo que me obligó a aprender y aplicarlo rápidamente.",
+    "long_role_explanation": "Me uní al equipo de TRAC como desarrollador frontend, donde trabajé a la par de otras personas en la creación de una plataforma web para artistas. Dentro de las tareas que realicé, se encuentran la integración de dos sitios webs a un backend compartido, ademas de crear una tercera pagina web en formato blog con Sanity (Un CMS Headless).",
+    "technologies": [
+      "AWS",
+      "React",
+      "Typescript",
+      "Styled Components",
+      "Sanity",
+      "Ant Design",
+      "Next.js"
+    ],
+    "slug": "trac"
+  },
+  {
+    "title": "Reedy",
+    "description": "¿Eres estudiante o universitario y necesitas una computadora? Con Reedy podrás elegir la que mejor se adapte a tus necesidades, conservarla todo el tiempo que necesites y devolverla cuando quieras.",
+    "full_description": "En lugar de pensar en el hardware como un objeto a comprar, Reedy ofrece a los estudiantes un servicio innovador de alquiler de un ordenador con el rendimiento adecuado a sus necesidades y con garantía de uso durante todo el periodo de estudios. Los estudiantes pueden elegir entre diferentes “perfiles tecnológicos” (ordenadores con distintos niveles de rendimiento y prestaciones).",
+    "images": [
+      {
+        "url": "/images/reedy/reedy-1.png",
+        "alt": "Reedy image 1"
+      },
+      {
+        "url": "/images/reedy/reedy-2.png",
+        "alt": "Reedy image 2"
+      },
+      {
+        "url": "/images/reedy/reedy-3.png",
+        "alt": "Reedy image 3"
+      },
+      {
+        "url": "/images/reedy/reedy-4.png",
+        "alt": "Reedy image 4"
+      },
+      {
+        "url": "/images/reedy/reedy-5.png",
+        "alt": "Reedy image 5"
+      },
+      {
+        "url": "/images/reedy/reedy-6.png",
+        "alt": "Reedy image 6"
+      }
+    ],
+    "start_date": "Junio de 2023",
+    "end_date": "Septiembre de 2023",
+    "challenges": "Confeccion de un sistema de gestión de usuarios y autenticación, confeccion de un sistema de gestión de inventario, alquileres y pagos",
+    "long_role_explanation": "Durante el desarrollo de Reedy, participé de la confección del frontend de 3 sitios web diferentes, una landing page, un sitio web donde los estudiantes se registran y gestionan su alquiler, y un sitio web para los administradores donde gestionan el inventario y los pagos. En el caso de la landing page se utilizó Next JS, mientras que para los otros dos sitios se utilizó React con Vite.",
+    "technologies": [
+      "AWS",
+      "React",
+      "Next.js",
+      "Vite",
+      "Typescript",
+      "Styled Components",
+      "MaterialUI"
+    ],
+    "slug": "reedy"
+  },
+  {
+    "title": "Sinapsis News",
+    "description": "Sinapsis News es el punto de partida para la creación de tu propio portal de noticias. Con un diseño moderno y una interfaz intuitiva, podrás crear un sitio web atractivo y funcional sin preocuparte por el código.",
+    "full_description": "Sinapsis News es un web template que permite a los usuarios crear su propio portal de noticias de manera rápida y sencilla, sin preocuparse por la programación. Con un diseño moderno y una interfaz intuitiva ya integrada a un CMS, los usuarios pueden cargar sus noticias a través de Sanity, o aprovechar una herramienta opcional como lo es el migrador de contenido para importar noticias desde tu actual sitio web. La plataforma está diseñada para ser fácil de usar y posee soporte para anuncios a través de Google Ad Manager. Cuenta además con una aplicación móvil nativa para iOS y Android, lo que permite a los usuarios acceder a su contenido desde cualquier lugar y en cualquier momento.",
+    "images": [
+      {
+        "url": "/images/sinapsis-news/sinapsis-news-1.png",
+        "alt": "Sinapsis News image 1"
+      },
+      {
+        "url": "/images/sinapsis-news/sinapsis-news-2.png",
+        "alt": "Sinapsis News image 2"
+      },
+      {
+        "url": "/images/sinapsis-news/sinapsis-news-3.png",
+        "alt": "Sinapsis News image 3"
+      },
+      {
+        "url": "/images/sinapsis-news/sinapsis-news-4.png",
+        "alt": "Sinapsis News image 4"
+      }
+    ],
+    "start_date": "Febrero de 2025",
+    "end_date": "Julio de 2025",
+    "challenges": "Creación de un template web integrado con un CMS Headless, manteniento tipados lo mas genérico posible para que el cliente pueda cargar su contenido sin problemas. Integración de publicidad a través de Google Ad Manager y configuración de SEO muy detallada para cada página, dado que en este rubro el SEO es fundamental.",
+    "long_role_explanation": "Me encargué del desarrollo y mantenimiento del frontend de la plataforma, así como de la integración con el CMS Headless. Por otro lado también me encargué del desarrollo y mantenimiento de los esquemas, tipados y publicación del sitio utilizado como interfaz de carga del contenido.",
+    "technologies": [
+      "React",
+      "Next.js",
+      "Typescript",
+      "Sanity",
+      "MaterialUI"
+    ],
+    "slug": "sinapsis-news"
+  },
+  {
+    "title": "Sinapsis Site",
+    "description": "Sinapsis es una empresa de desarrollo de software especializada en la creación de soluciones tecnológicas a medida en la nube. Con un enfoque en la innovación y la calidad, Sinapsis ofrece servicios de desarrollo de software, consultoría y soporte técnico para empresas de diversos sectores.",
+    "full_description": "Sinapsis es una empresa con un largo historial en el desarrollo de software a medida. Su enfoque se centra en la creación de soluciones tecnológicas innovadoras y de alta calidad, adaptadas a las necesidades específicas de cada cliente. La empresa ofrece una amplia gama de servicios, incluyendo desarrollo de software web y móvil, consultoría en tecnología y soporte técnico. En este sitio podras encontrar información sobre la empresa, sus servicios e inclusive casos de exitos o información detallada sobre trabajos realizados por la misma.",
+    "images": [
+      {
+        "url": "/images/sinapsis-site/sinapsis-site-1.png",
+        "alt": "Sinapsis Site image 1"
+      },
+      {
+        "url": "/images/sinapsis-site/sinapsis-site-2.png",
+        "alt": "Sinapsis Site image 2"
+      },
+      {
+        "url": "/images/sinapsis-site/sinapsis-site-3.png",
+        "alt": "Sinapsis Site image 3"
+      }
+    ],
+    "start_date": "Enero de 2025",
+    "end_date": "2025",
+    "challenges": "Confección de un sitio web desarrollado en Next JS, que consume contenido de un CMS Headless. Diseño de las entidades y esquemas de contenido para el CMS, así como la integración del mismo con el frontend.",
+    "long_role_explanation": "Me encargo del desarrollo del sitio, armando la estructura del mismo, organizando las páginas y componentes, así como la integración con el CMS Headless y servicios de terceros como Google Analytics y Google Tag Manager. También me encargo de la creación de los esquemas y tipados del contenido que se carga en el CMS asi como del mantenimiento y desarrollo de la interfaz desde donde se crea y publica el contenido.",
+    "technologies": [
+      "React",
+      "Next.js",
+      "Typescript",
+      "Sanity",
+      "MaterialUI"
+    ],
+    "slug": "sinapsis-site"
+  },
+  {
+    "title": "SRF Convocation",
+    "description": "Self-Realization Fellowship es una organización espiritual fundada por Paramahansa Yogananda con el propósito de difundir las enseñanzas del Kriya Yoga y promover la realización personal y la comunión directa con Dios.",
+    "full_description": "SRF ayuda y guía a las personas en el camino hacia una vida equilibrada, interiormente plena y espiritualmente consciente, integrando los principios del yoga con valores universales presentes en las principales religiones a través de sus lecciones, actividades, libros y centros de meditación alrededor del mundo. Convocation portal es un sitio web desarrollado para la organización, donde los usuarios pueden registrarse para participar del evento anual principal, el cual incluye multiples actividades organizadas para los cuales los usuarios deben gestionar su asistencia individualmente así como seleccionar add-ons, horarios, etc. El contenido del sitio proviene de un headless CMS (Contentful) e incluye un sistema de gestión de usuarios complejo con autenticación SSO, sistema de pagos, gestión de eventos y calendarios. En paralelo se desarrolló una aplicación mobile para escanear QR codes y gestionar la asistencia de los usuarios a los eventos.",
+    "images": [
+      {
+        "url": "/images/srf-convocation/srf-convocation-1.png",
+        "alt": "SRF Convocation image 1"
+      },
+      {
+        "url": "/images/srf-convocation/srf-convocation-2.png",
+        "alt": "SRF Convocation image 2"
+      }
+    ],
+    "start_date": "Noviembre de 2023",
+    "end_date": "Mayo de 2024",
+    "challenges": "Confección de componentes reutilizables que consuman contenido de Contentful, un CMS Headless. Integración de un sistema de autenticación SSO que detecte si el usuario ya está logueado en algun otro sitio de la organización. Integración de Google Calendar para la gestión de eventos. Integración de un sistema de pagos propio. Creación de una herramienta para escanear QR codes y gestionar la asistencia de los usuarios a los eventos, conectado a un backend compartido con el sitio web.",
+    "long_role_explanation": "Fui parte de un equipo de desarrollo encargado de multiples tareas dentro del proyecto. Me encargué de la creación de componentes reutilizables que consumen contenido de Contentful soportando multilenguaje y que ademas interactuan con el backend. También trabajé en la integración de Google Calendar para la gestión de eventos, multiples herramientas de soporte para el desarrollo como lo son los bug trackers. Por otro lado también trabaje en la integración de un sistema de pagos y de una aplicación mobile para escanear QR codes bajo la herramienta low code Retool. Para mostrar el contenido en el sitio web tuvimos que generarlo en el CMS y luego consumirlo desde el frontend, lo que requirió una buena comunicación con el equipo de backend para definir los esquemas de las entidades y que éstos sean consistentes.",
+    "technologies": [
+      "React",
+      "Next.js",
+      "Typescript",
+      "Contentful",
+      "TailwindCSS",
+      "Retool",
+      "Vercel",
+      "Gitlab"
+    ],
+    "slug": "srf-convocation"
+  },
+  {
+    "title": "SRF Youth Services",
+    "description": "Self-Realization Fellowship es una organización espiritual fundada por Paramahansa Yogananda con el propósito de difundir las enseñanzas del Kriya Yoga y promover la realización personal y la comunión directa con Dios.",
+    "full_description": "SRF ayuda y guía a las personas en el camino hacia una vida equilibrada, interiormente plena y espiritualmente consciente, integrando los principios del yoga con valores universales presentes en las principales religiones a través de sus lecciones, actividades, libros y centros de meditación alrededor del mundo. Youth Services es un sitio web desarrollado para la organización, donde los usuarios de la plataforma principal pueden registrar a niños y adolescentes para participar de actividades y programas brindados por la organización. El contenido del sitio proviene de un headless CMS (Contentful) e incluye un sistema de gestión de usuarios complejo con autenticación SSO, sistema de pagos, gestión de eventos e integración a un servicio de terceros para firma de documentos de consentimiento.",
+    "images": [
+      {
+        "url": "/images/srf-youth-services/srf-youth-services-1.png",
+        "alt": "SRF Youth Services image 1"
+      },
+      {
+        "url": "/images/srf-youth-services/srf-youth-services-2.png",
+        "alt": "SRF Youth Services image 2"
+      }
+    ],
+    "start_date": "Marzo de 2024",
+    "end_date": "Julio de 2024",
+    "challenges": "Creación de un formulario de registro multistep con validaciones y gestión de errores para cada uno de los pasos. Integración de un sistema de autenticación SSO que detecte si el usuario ya está logueado en algun otro sitio de la organización. Integración de un sistema de pagos propio. Integración a un servicio de terceros para firma de documentos de consentimiento. Comunicación constante con el equipo de backend y un equipo tercerizado encargado de la gestion de los registrios via Microsoft Dynamics. Creación de contenido y posterior consumo del mismo desde Contentful.",
+    "long_role_explanation": "En este proyecto fui único desarrollador frontend, donde me encargué de la creación de un formulario de registro siguiendo las buenas prácticas y recomendaciones de la organización SRF aplicadas en su sitio web principal. El formulario es multistep y cuenta con validaciones y gestión de errores para cada uno de los campos en cada uno de los pasos. Además, se integró un sistema de autenticación SSO que detecta si el usuario ya está logueado en algún otro sitio de la organización. También se implementó un sistema de pagos propio y se integró a un servicio de terceros para la firma de documentos de consentimiento. La comunicación constante con el equipo de backend y un equipo tercerizado encargado de la gestión de los registros via Microsoft Dynamics fue fundamental para el éxito del proyecto. Por último, se creó contenido en Contentful y se consumió desde el frontend soportando multilenguaje.",
+    "technologies": [
+      "React",
+      "Next.js",
+      "Typescript",
+      "Contentful",
+      "TailwindCSS",
+      "Vercel",
+      "Gitlab",
+      "Microsoft Dynamics",
+      "PandaDoc"
+    ],
+    "slug": "srf-youth-services"
+  },
+  {
+    "title": "Regitech POS",
+    "description": "Regitech es un comercio minorista de venta de productos y accesorios tecnológicos, con el plus de ofrecer servicios de reparación con tecnología de punta.",
+    "full_description": "Regitech es un emprendimiento propio que combina la venta de productos y accesorios tecnológicos con servicios de reparación de diversos dispositivos. La tienda se destaca por su enfoque en la calidad a la hora de ofrecer sus servicios al cliente y por su atención personalizada. Regitech POS surgió como una necesidad de gestionar las ventas, clientes, inventario y servicios de reparación de manera eficiente luego del crecimiento sostenido del negocio a lo largo del tiempo. La plataforma permite gestionar el inventario de productos, sus clientes, proveedores, organizar las ordenes de reparación y ventas, así como generar reportes y estadísticas sobre el desempeño del negocio todo de manera online y en tiempo real.",
+    "images": [
+      {
+        "url": "/images/regitech/regitech-1.png",
+        "alt": "Regitech image 1"
+      },
+      {
+        "url": "/images/regitech/regitech-2.png",
+        "alt": "Regitech image 2"
+      },
+      {
+        "url": "/images/regitech/regitech-3.png",
+        "alt": "Regitech image 3"
+      }
+    ],
+    "start_date": "Abril de 2025",
+    "end_date": "En producción",
+    "challenges": "Confección de un sistema de gestión de usuarios y autenticación con roles. Confección de un sistema de gestión de inventario, ventas, proveedores y ordenes de reparación. Generación de reportes y estadísticas sobre el desempeño del negocio. Desarrollo de una base de datos solida y escalable para soportar el crecimiento del negocio a lo largo del tiempo.",
+    "long_role_explanation": "Siendo este un proyecto personal, me encargo del desarrollo de la totalidad de la plataforma. Desde la creación de la base de datos con sus esquemas de entidades, el backend, el frontend, la maquetación e integración de los diferentes componentes, el host y los despliegues. Trabajo a la par de un diseñador gráfico que se encarga de la creación del diseño del sitio a partir de la identidad visual del negocio, asi como tambien trabajo consultando con el equipo de ventas del comercio para entender sus necesidades e ir ajustando el producto a medida que avanza el desarrollo.",
+    "technologies": [
+      "React",
+      "ShadCn",
+      "Typescript",
+      "Next.js",
+      "Supabase",
+      "TailwindCSS",
+      "Vercel"
+    ],
+    "slug": "regitech"
+  },
+  {
+    "title": "Take a Leap",
+    "description": "Take a Leap es un programa diseñado para ayudar a startups a lanzar y hacer crecer sus negocios a través de mentorías, recursos y oportunidades de networking.",
+    "full_description": "Con la experiencia de Luciano, este programa busca brindar a las startups las herramientas y conocimientos necesarios para tener éxito en un mercado competitivo. El programa incluye mentorías de emprendedores experimentados, acceso a recursos como soporte técnico, estrategias comprobadas y oportunidades para conectarse con otras startups y expertos de la industria. El objetivo es ayudar a las startups a dar el salto desde una idea hasta un negocio exitoso.",
+    "images": [
+      {
+        "url": "/images/take-a-leap/take-a-leap-1.png",
+        "alt": "Take a Leap image 1"
+      },
+      {
+        "url": "/images/take-a-leap/take-a-leap-2.png",
+        "alt": "Take a Leap image 2"
+      },
+      {
+        "url": "/images/take-a-leap/take-a-leap-3.png",
+        "alt": "Take a Leap image 3"
+      }
+    ],
+    "start_date": "Julio de 2025",
+    "end_date": "2025",
+    "challenges": "Construcción de un sitio web con Next.js que consume datos desde un Headless CMS. Diseño de esquemas y entidades de contenido para el CMS e integración con el frontend. Implementación de optimizaciones SEO ya que se trata de un sitio web de marketing.",
+    "long_role_explanation": "Soy responsable de desarrollar la estructura del sitio, organizar las páginas y componentes, e integrar el frontend con el Headless CMS. También creé y mantengo los esquemas de contenido y las definiciones de tipos en el CMS, además de la interfaz de usuario utilizada para publicar contenido.",
+    "technologies": [
+      "React",
+      "Next.js",
+      "TailwindCss",
+      "Typescript",
+      "ShadCn",
+      "Sanity"
+    ],
+    "slug": "take-a-leap"
+  },
+  {
+    "title": "SISMO",
+    "description": "Portal de noticias relacionadas al mundo de la música electrónica underground.",
+    "full_description": "SISMO es un portal de noticias y eventos relacionados al mundo de la música electrónica underground. El sitio web fue desarrollado a partir de un template preexistente, mostrando asi la viabilidad de crear un sitio web funcional y atractivo en poco tiempo donde el cliente final solamente debe encargarse de cargar su contenido a través de un CMS Headless.",
+    "images": [
+      {
+        "url": "/images/sismo/sismo-1.png",
+        "alt": "SISMO image 1"
+      },
+      {
+        "url": "/images/sismo/sismo-2.png",
+        "alt": "SISMO image 2"
+      },
+      {
+        "url": "/images/sismo/sismo-3.png",
+        "alt": "SISMO image 3"
+      }
+    ],
+    "start_date": "Agosto de 2025",
+    "end_date": "2025",
+    "challenges": "Adaptación de un template web preexistente a las necesidades del cliente. Integración con un CMS Headless para la gestión del contenido. Configuración de SEO, theme y analíticas.",
+    "long_role_explanation": "Me encargué de adaptar un template web preexistente a las necesidades del cliente, integrando el mismo con un CMS Headless para la gestión del contenido. También configuré aspectos importantes como el SEO, el tema visual y las analíticas del sitio.",
+    "technologies": [
+      "React",
+      "Next.js",
+      "Typescript",
+      "Sanity",
+      "MaterialUI"
+    ],
+    "slug": "sismo"
+  },
+  {
+    "title": "Otras tareas",
+    "description": "Ademas de los proyectos mencionados, a lo largo de mi carrera he trabajado en otros aspectos a medida que mi conocimiento, experiencia y habilidades fueron creciendo.",
+    "full_description": "A lo largo de mi carrera como desarrollador frontend, he tenido la oportunidad de trabajar en una variedad de proyectos y tareas que han contribuido a mi crecimiento profesional. Desde mis inicios, siempre he buscado aprender, entender el funcionamiento de las cosas y mejorar sus procesos para optimizar el tiempo, los recursos y el rendimiento. He trabajado en la creación de herramientas internas para mejorar la eficiencia del equipo, así como en la implementación de buenas prácticas de desarrollo, en la creación de documentación técnica y en brindar apoyo en proyectos externos ante dificultades tecnicas. También he participado en la creación de librerías de componentes reutilizables y en la creación de templates sobre los que montar nuevos proyectos. Como parte de mi desarrollo profesional, me ha tocado en multiples ocasiones hacer investigaciones de campo sobre posibles mejoras en el flujo de trabajo y sobre la modernización del stack de tecnologías utilizado por el equipo, así como la posterior enseñanza y capacitación a parte del equipo. En algunas situaciones me ha tocado trabajar en proyectos que ya contaban con un equipo de desarrollo, en esos escenarios tuve que adaptarme a equipos ya consolidados, a su forma de trabajo y a su stack de tecnologías, en esos casos he aprendido a adaptarme pero tambien a proponer puntos de mejora llevando mis experiencias previas a la mesa.",
+    "images": [
+      {
+        "url": "/images/other/other-1.jpg",
+        "alt": "Other image 1"
+      },
+      {
+        "url": "/images/other/other-2.webp",
+        "alt": "Other image 2"
+      },
+      {
+        "url": "/images/other/other-3.png",
+        "alt": "Other image 3"
+      }
+    ],
+    "start_date": "",
+    "end_date": "",
+    "challenges": "",
+    "long_role_explanation": "",
+    "technologies": [
+      "Soft skills",
+      "Teamwork",
+      "Problem solving",
+      "Research",
+      "Teaching",
+      "Learning"
+    ],
+    "slug": "other"
+  }
+]

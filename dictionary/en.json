@@ -1,88 +1,200 @@
 {
-  "Common": {
-    "thanks": "Thank you"
-  },
-  "Header": {
+  "Nav": {
     "home": "Home",
-    "about-me": "About Me",
-    "projects": "Projects",
-    "toggle-menu": "Toggle Menu"
+    "projects": "Apps",
+    "about": "Profile",
+    "contact": "Contact",
+    "back": "Back"
   },
-  "HomePage": {
-    "hero": {
-      "title": "Hi, I'm Zeki",
-      "content-p1": "I'm a",
-      "content-p2": "Frontend",
-      "content-p3": "software engineer with a passion for crafting",
-      "content-p4": "beautiful",
-      "content-p5": "and",
-      "content-p6": "functional",
-      "content-p7": "user experiences.",
-      "cta-button": "About Me"
-    },
-    "projects": {
-      "title": "Projects",
-      "cta-button": "View All Projects"
-    },
-    "stacks": {
-      "title": "Technologies"
-    },
-    "kpis": {
-      "title": "Key Metrics",
-      "projects": "Projects",
-      "happy-customers": "Happy customers",
-      "coding-hours": "Coding hours"
+  "Lock": {
+    "hint": "Swipe up or tap to unlock",
+    "owner": "Ezequiel Grigolatto",
+    "role": "AI Engineer · Full-Stack Developer",
+    "unlocking": "Unlocking",
+    "label": "Lock screen"
+  },
+  "Status": {
+    "notifications": "Open notifications",
+    "control": "Open control panel"
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "clear": "Clear all",
+    "empty": "No notifications",
+    "now": "now",
+    "items": {
+      "promo": {
+        "app": "Career",
+        "title": "Promoted to AI Adoption Leader",
+        "body": "Leading 10–12 developers at Megafy through AI-assisted workflows — 5x faster delivery.",
+        "time": "Jul 2026"
+      },
+      "realvision": {
+        "app": "Real Visión",
+        "title": "Shipped to production in 2 months",
+        "body": "30,000 photos sorted in 4.5 h with ~95% accuracy by bib number and face.",
+        "time": "Nov 2026"
+      },
+      "regitech": {
+        "app": "Regitech POS",
+        "title": "Now live in production",
+        "body": "Inventory, sales, repairs and reports — full-stack, end to end.",
+        "time": "2026"
+      },
+      "cv": {
+        "app": "Files",
+        "title": "Updated CV available",
+        "body": "Ezequiel-Grigolatto-AI-Engineer-CV.pdf · Tap to open",
+        "time": "Dec 2026"
+      },
+      "open": {
+        "app": "Availability",
+        "title": "Open to new opportunities",
+        "body": "Remote · AI Engineering & Full-Stack roles. Let’s talk.",
+        "time": "now"
+      }
     }
   },
-  "ContactForm": {
-    "title": "Contact Me",
-    "cta": "Get in Touch",
-    "description1": "Need a boost for your next project?",
-    "description2": "I'm always open to discussing new ideas, collaborations, or ways I can help bring your vision to life.",
+  "Control": {
+    "title": "Control panel",
+    "dark": "Dark mode",
+    "language": "Language",
+    "motion": "Reduce motion",
+    "on": "On",
+    "off": "Off",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Résumé",
+    "email": "Message",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "share": "Share",
+    "nowWorking": "Now working on",
+    "nowWorkingValue": "AI automation at Megafy",
+    "location": "Argentina · Remote",
+    "edit": "Shortcuts"
+  },
+  "Home": {
+    "greeting": "Hi, I’m Zeki",
+    "headline": "I build production AI systems and the interfaces people actually enjoy using.",
+    "role": "AI Engineer · Full-Stack Developer",
+    "available": "Available for remote roles",
+    "ctaApps": "Open apps",
+    "ctaContact": "Get in touch",
+    "metrics": "At a glance",
+    "years": "years building products",
+    "faster": "faster delivery with AI workflows",
+    "team": "developers led",
+    "shipped": "products shipped to production",
+    "now": "Now",
+    "nowTitle": "AI Adoption Leader",
+    "nowBody": "Megafy · Leading AI adoption and modernizing internal processes",
+    "stack": "Daily stack",
+    "featured": "Featured apps",
+    "allApps": "All apps",
+    "local": "Local time",
+    "basedIn": "Argentina",
+    "focus": "Focus",
+    "focusItems": "LLM agents · RAG · Computer vision · Python · TypeScript · React",
+    "viewAll": "View all"
+  },
+  "Apps": {
+    "title": "Apps",
+    "subtitle": "{count} projects, from AI pipelines to product platforms",
+    "search": "Search apps or technologies",
+    "all": "All",
+    "categories": {
+      "ai": "AI & Cloud",
+      "platform": "Platforms",
+      "content": "Content & media",
+      "data": "Data & finance",
+      "more": "More"
+    },
+    "grid": "Grid",
+    "list": "List",
+    "empty": "No apps match “{query}”",
+    "live": "Live",
+    "shipped": "Shipped"
+  },
+  "Project": {
+    "overview": "Overview",
+    "role": "My role",
+    "challenges": "Challenges",
+    "stack": "Built with",
+    "info": "Information",
+    "company": "Company",
+    "period": "Period",
+    "category": "Category",
+    "status": "Status",
+    "screens": "Screenshots",
+    "noScreens": "Screenshots coming soon",
+    "noScreensBody": "This product is under NDA or new screens are on the way.",
+    "prev": "Previous app",
+    "next": "Next app",
+    "close": "Close app",
+    "open": "Open"
+  },
+  "About": {
+    "title": "Profile",
+    "device": "About this developer",
+    "name": "Name",
+    "model": "Model",
+    "modelValue": "AI Engineer · Full-Stack",
+    "version": "Version",
+    "versionValue": "5.0 (5 years)",
+    "location": "Region",
+    "locationValue": "Argentina · Remote",
+    "status": "Status",
+    "statusValue": "Open to opportunities",
+    "summary": "Summary",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education & certifications",
+    "languages": "Languages",
+    "beyond": "Beyond code",
+    "current": "Current",
+    "relatedApps": "Related apps",
+    "downloadCv": "Download résumé"
+  },
+  "Contact": {
+    "title": "New message",
+    "subtitle": "Need a boost for your next project? I usually reply within 24 h.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "message-placeholder": "Type your message here...",
-    "submit-button": "Send Message",
-    "submit-button-success": "Thank you!"
+    "placeholder": "Tell me about your project, role or idea…",
+    "send": "Send",
+    "sending": "Sending",
+    "sent": "Message sent — thank you!",
+    "error": "Something went wrong. Please try again.",
+    "close": "Close"
   },
-  "Footer": {
-    "text1": "Made with ",
-    "text2": "Connect with me on",
-    "copyright": "Copyright ©",
-    "rights": "All rights reserved."
+  "Stack": {
+    "title": "Tech stack",
+    "subtitle": "Technologies I work with, organized by area",
+    "close": "Close",
+    "items": "{count} technologies"
   },
-  "ProjectsPage": {
-    "title": "Projects",
-    "cta-button": "See more"
-  },
-  "ProjectDetailPage": {
-    "cta-button": "View All Projects"
-  },
-  "AboutMePage": {
-    "title1": "Who Am I?",
-    "title2": "More About Me",
-    "paragraph1": "👋 Hi there! I'm Zeki, a Software Engineer based in Argentina.",
-    "paragraph2": "I'm a passionate frontend developer who enjoys building elegant and functional user experiences. Beyond beautiful UIs, I love solving problems and optimizing products usability.",
-    "paragraph3": "I have a solid background in JavaScript and TypeScript, with deep experience in React and its ecosystem, especially Next.js. I've worked with various styling libraries and integrated numerous third-party services, including payment gateways, Google APIs, charts, authentication systems, CMSs, and also with React Native for mobile development.",
-    "paragraph4": "I joined the AI bandwagon and I'm excited to explore how this technology can enhance user experience and optimize development processes. In my role as a frontend developer, I've developed and integrated AI APIs to create web agents that can interact with users, answer questions, generate content, and perform specific tasks.",
-    "paragraph5": "I'm a problem solver by nature. I love when things work, but I thrive even more when challenges arise—they're opportunities to learn and grow. What do I bring to your team? I'm like a Swiss Army knife: from building UIs from scratch to solving niche bugs or animating components, I adapt and deliver solutions.",
-    "paragraph6": "Beyond software engineering, I'm also a math teacher. While studying to become a professor, I discovered my love for problem-solving—which led me into programming. I enjoy teaching, sharing knowledge, and playing chess (not professionally, but often). I’m also into video games—especially strategy, FPS, and sports games.",
-    "paragraph7": "I stay active by playing football (soccer), running, cycling, and hitting the gym.",
-    "paragraph8": "I'm deeply passionate about astronomy. I love watching documentaries and reading about space. One of my personal goals is to become an astrophotographer and share the beauty of the universe through my lens."
+  "Common": {
+    "thanks": "Thank you",
+    "loading": "Loading"
   },
   "ErrorPage": {
-    "title": "Something went wrong",
-    "cta-button": "Back to Home"
+    "title": "This app stopped responding",
+    "body": "Something went wrong while opening it.",
+    "cta-button": "Back to Home",
+    "retry": "Try again"
   },
   "NotFound": {
-    "title": "Oops!",
-    "description": "Looks like our cat hid the page you’re looking for.",
+    "title": "App not installed",
+    "description": "The page you’re looking for doesn’t exist or was moved.",
     "cta-button": "Back to Home"
   },
   "Metadata": {
-    "title": "Ezequiel Grigolatto - Software Engineer",
-    "description": "Portfolio web of Ezequiel Grigolatto, a Software Engineer specialized in frontend development.",
-    "keywords": "Ezequiel, Grigolatto, Software, Engineer, Desarrollo, Frontend, Front, Front-end, React, Next.js, JavaScript, TypeScript, Portfolio, Proyectos, Web developer, Development, Developer, Web, Website, Programación, Coding, Desarrollo web"
+    "title": "Ezequiel Grigolatto — AI Engineer · Full-Stack Developer",
+    "description": "Portfolio of Ezequiel Grigolatto, AI Engineer and Full-Stack Developer building production AI systems (LLM agents, RAG, computer vision on AWS) and premium React/Next.js products.",
+    "keywords": "Ezequiel Grigolatto, AI Engineer, Full-Stack Developer, LLM agents, RAG, MCP, Claude, Computer vision, AWS, React, Next.js, TypeScript, Python, Portfolio, Remote, Argentina",
+    "projects": "Apps — Projects by Ezequiel Grigolatto",
+    "about": "Profile — Ezequiel Grigolatto"
   }
 }
