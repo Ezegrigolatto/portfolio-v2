@@ -63,7 +63,7 @@ const en: Profile = {
       location: 'Remote',
       bullets: [
         'Shipped to production, in 2 months, a cloud platform that sorts sports event photos by bib number and facial recognition.',
-        'Designed an AWS pipeline (S3, GPU-backed EC2, Lambda) that handles 30,000-photo events in 4.5 hours with ~95% accuracy, replacing ~8 hours of manual sorting.',
+        'Designed an AWS pipeline (S3, GPU-backed EC2, Lambda) that handles 30,000-photo events in 2:40 hours with ~95% accuracy, replacing ~8 hours of manual sorting.',
         'Developed a React/TypeScript storefront on AWS Amplify where runners search for and buy their photos.',
       ],
       tech: ['Python', 'TypeScript', 'React', 'AWS', 'Computer vision'],
@@ -180,7 +180,7 @@ const es: Profile = {
       location: 'Remoto',
       bullets: [
         'Llevé a producción en 2 meses una plataforma cloud que clasifica fotos de eventos deportivos por dorsal y reconocimiento facial.',
-        'Diseñé un pipeline en AWS (S3, EC2 con GPU, Lambda) que procesa eventos de 30.000 fotos en 4,5 horas con ~95% de precisión, frente a ~8 horas de clasificación manual.',
+        'Diseñé un pipeline en AWS (S3, EC2 con GPU, Lambda) que procesa eventos de 30.000 fotos en 2:40 horas con ~95% de precisión, frente a ~8 horas de clasificación manual.',
         'Desarrollé una tienda en React/TypeScript sobre AWS Amplify donde los corredores buscan y compran sus fotos.',
       ],
       tech: ['Python', 'TypeScript', 'React', 'AWS', 'Visión por computadora'],

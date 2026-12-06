@@ -25,7 +25,7 @@
   {
     "title": "Real Visión",
     "description": "Cloud platform that sorts sports event photos by bib number and facial recognition, with a storefront where runners buy their photos.",
-    "full_description": "Real Visión automatically sorts thousands of sports event photos by bib number and facial recognition. A GPU-backed AWS pipeline processes a 30,000-photo event in 4.5 hours with ~95% accuracy, replacing a manual sorting process of ~8 hours. Runners then search for themselves and buy their photos in a React storefront hosted on AWS Amplify.",
+    "full_description": "Real Visión automatically sorts thousands of sports event photos by bib number and facial recognition. A GPU-backed AWS pipeline processes a 30,000-photo event in 2:40 hours with ~95% accuracy, replacing a manual sorting process of ~8 hours. Runners then search for themselves and buy their photos in a React storefront hosted on AWS Amplify.",
     "images": [],
     "start_date": "September 2026",
     "end_date": "November 2026",
