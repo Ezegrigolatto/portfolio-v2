@@ -25,7 +25,7 @@
   {
     "title": "Real Visión",
     "description": "Plataforma cloud que clasifica fotos de eventos deportivos por número de dorsal y reconocimiento facial, con una tienda donde los corredores compran sus fotos.",
-    "full_description": "Real Visión clasifica automáticamente miles de fotos de eventos deportivos por número de dorsal y reconocimiento facial. Un pipeline en AWS con GPU procesa un evento de 30.000 fotos en 4,5 horas con ~95% de precisión, reemplazando un proceso manual de ~8 horas. Luego los corredores se buscan y compran sus fotos en una tienda en React alojada en AWS Amplify.",
+    "full_description": "Real Visión clasifica automáticamente miles de fotos de eventos deportivos por número de dorsal y reconocimiento facial. Un pipeline en AWS con GPU procesa un evento de 30.000 fotos en 2:40 horas con ~95% de precisión, reemplazando un proceso manual de ~8 horas. Luego los corredores se buscan y compran sus fotos en una tienda en React alojada en AWS Amplify.",
     "images": [],
     "start_date": "Septiembre de 2026",
     "end_date": "Noviembre de 2026",
