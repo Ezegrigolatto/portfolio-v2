@@ -3,11 +3,11 @@
 import { motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useState } from 'react';
 import { Accessibility, Check, FileText, Languages, Link2, Mail, MapPin, Moon, Share2, Sun } from 'lucide-react';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { SiGithub } from '@icons-pack/react-simple-icons';
-import { usePathname, useRouter } from '@/i18n/navigation';
+import { usePathname } from '@/i18n/navigation';
 import { LINKS } from '@/data/profile';
 import { cn } from '@/utils/twMerge';
 import { formatDate, formatTime, useNow } from './clock';
@@ -125,14 +125,12 @@ export function ControlCenter() {
   const t = useTranslations('Control');
   const tn = useTranslations('Nav');
   const locale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
   const now = useNow();
   const { resolvedTheme, setTheme } = useTheme();
   const { panel, closePanel, openPanel, reducedMotion, setReducedMotion } = useOS();
   const [copied, setCopied] = useState(false);
   const [canShare, setCanShare] = useState(false);
-  const [, startTransition] = useTransition();
   const dark = resolvedTheme === 'dark';
 
   useEffect(() => setCanShare(typeof navigator !== 'undefined' && !!navigator.share), []);
@@ -140,7 +138,10 @@ export function ControlCenter() {
   const switchLocale = () => {
     const next = locale === 'en' ? 'es' : 'en';
     signalNavigationStart();
-    startTransition(() => router.replace(pathname, { locale: next }));
+    // Full document load on purpose: the locale segment owns <html>, so a client-side switch would
+    // re-mount the root layout and React would re-create its inline <head> scripts (dev warning,
+    // and the scripts would not run). A real load keeps the pre-paint theme/lock guards working.
+    window.location.assign(`/${next}${pathname === '/' ? '' : pathname}${window.location.search}${window.location.hash}`);
   };
 
   const copyLink = async () => {
