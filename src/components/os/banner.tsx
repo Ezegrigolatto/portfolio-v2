@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScanFace } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
 import { useOS } from './os-provider';
@@ -16,6 +16,9 @@ export function Banner() {
   const router = useRouter();
   const { unlocked, panel } = useOS();
   const [show, setShow] = useState(false);
+  /** -1 / 1 when flicked away sideways (it leaves in that direction), 0 for the normal exit up. */
+  const [exitDir, setExitDir] = useState(0);
+  const dragged = useRef(false);
 
   useEffect(() => {
     if (!unlocked) return;
@@ -40,23 +43,42 @@ export function Banner() {
   }, [panel]);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence custom={exitDir}>
       {show && (
         <motion.div
           role="status"
           className="fixed inset-x-0 top-2 z-[70] flex justify-center px-3"
-          initial={{ y: -120, scale: 0.9, opacity: 0 }}
-          animate={{ y: 0, scale: 1, opacity: 1 }}
-          exit={{ y: -120, scale: 0.9, opacity: 0 }}
+          custom={exitDir}
+          variants={{
+            hidden: { y: -120, scale: 0.9, opacity: 0 },
+            shown: { y: 0, x: 0, scale: 1, opacity: 1 },
+            // a sideways flick carries it off in the same direction, like a heads-up notification
+            gone: (dir: number) =>
+              dir
+                ? { x: dir * (typeof window === 'undefined' ? 600 : window.innerWidth), opacity: 0, transition: { duration: 0.28 } }
+                : { y: -120, scale: 0.9, opacity: 0 },
+          }}
+          initial="hidden"
+          animate="shown"
+          exit="gone"
           transition={{ type: 'spring', bounce: 0.28, duration: 0.6 }}
-          drag="y"
-          dragConstraints={{ top: 0, bottom: 0 }}
-          dragElastic={{ top: 0.8, bottom: 0.1 }}
-          onDragEnd={(_, info) => (info.offset.y < -30 || info.velocity.y < -300) && setShow(false)}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.9}
+          onDragStart={() => (dragged.current = true)}
+          onDragEnd={(_, info) => {
+            if (Math.abs(info.offset.x) > 90 || Math.abs(info.velocity.x) > 500) {
+              setExitDir(Math.sign(info.offset.x || info.velocity.x));
+              // let the new exit direction reach AnimatePresence before unmounting
+              requestAnimationFrame(() => setShow(false));
+            }
+          }}
+          onPointerDown={() => (dragged.current = false)}
         >
           <button
             type="button"
             onClick={() => {
+              if (dragged.current) return;
               setShow(false);
               signalNavigationStart();
               router.push('/projects/real-vision', { transitionTypes: ['app-open'] });

@@ -26,13 +26,18 @@ interface AppWindowProps {
   actions?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  /**
+   * The window fills the viewport and the page itself doesn't scroll: the content manages its own
+   * scroll area (e.g. a fixed toolbar above a scrolling grid).
+   */
+  fill?: boolean;
 }
 
 /**
  * HarmonyOS app window. Phone: full-bleed. Tablet/desktop: floating, rounded glass window.
  * A compact title fades into the toolbar when the large title scrolls out of view.
  */
-export function AppWindow({ title, backHref = '/', backLabel, leading, actions, children, className }: AppWindowProps) {
+export function AppWindow({ title, backHref = '/', backLabel, leading, actions, children, className, fill }: AppWindowProps) {
   const t = useTranslations('Nav');
   const sentinel = useRef<HTMLDivElement>(null);
   const [compact, setCompact] = useState(false);
@@ -48,11 +53,12 @@ export function AppWindow({ title, backHref = '/', backLabel, leading, actions, 
   return (
     <main
       className={cn(
-        'relative mx-auto min-h-dvh w-full pb-32 pt-9 md:max-w-[960px] md:px-6 md:pt-14',
+        'relative mx-auto w-full pt-9 md:max-w-[960px] md:px-6 md:pt-14',
+        fill ? 'flex h-dvh flex-col md:pb-28' : 'min-h-dvh pb-32',
         className
       )}
     >
-      <div className="md:glass-strong md:rounded-[36px] md:pb-10">
+      <div className={cn('md:glass-strong md:rounded-[36px]', fill ? 'flex min-h-0 flex-1 flex-col' : 'md:pb-10')}>
         <div
           className={cn(
             'sticky top-9 z-30 flex h-14 items-center gap-2 px-3 transition-[background,box-shadow,border-radius] duration-300 md:top-10 md:rounded-t-[36px] md:px-5',
@@ -80,7 +86,7 @@ export function AppWindow({ title, backHref = '/', backLabel, leading, actions, 
           <div className="flex min-w-[72px] justify-end gap-1">{actions}</div>
         </div>
         <div ref={sentinel} aria-hidden className="h-0" />
-        <div className="px-4 md:px-8">{children}</div>
+        <div className={cn('px-4 md:px-8', fill && 'flex min-h-0 flex-1 flex-col')}>{children}</div>
       </div>
     </main>
   );

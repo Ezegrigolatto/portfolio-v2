@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { ArrowUpRight, ChevronRight, Layers, Mail, Target, Zap } from 'lucide-react';
@@ -9,6 +10,7 @@ import { AppIcon } from '@/components/os/app-icon';
 import { AppTile, tileVariants } from '@/components/os/app-tile';
 import type { Project } from '@/types';
 import { ClockWidget } from './clock-widget';
+import { ReorderableWidgets } from './reorderable-widgets';
 import { Counter } from './counter';
 import { StackMarquee } from './stack-widget';
 import { Widget, WidgetLabel } from './widget';
@@ -32,16 +34,19 @@ function ProfileWidget() {
       <div className="relative flex items-center gap-4">
         <span className="relative">
           <span className="block rounded-full bg-[conic-gradient(from_180deg,#0a59f7,#ff2d87,#ffb300,#00d1ff,#0a59f7)] p-[2.5px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/avatar/my-avatar.png"
+              priority
               alt="Ezequiel Grigolatto"
               width={72}
               height={72}
               className="size-16 rounded-full border-[3px] border-background object-cover sm:size-[72px]"
             />
           </span>
-          <span className="absolute bottom-1 right-0.5 size-3.5 rounded-full border-2 border-background bg-positive motion-safe:animate-[pulse-ring_2s_ease-out_infinite]" />
+          <span className="absolute bottom-1 right-0.5 grid size-3.5 place-items-center rounded-full border-2 border-background bg-positive">
+            {/* transform/opacity ping instead of an animated box-shadow, so it stays on the compositor */}
+            <span className="absolute inset-0 rounded-full bg-positive motion-safe:animate-ping" aria-hidden />
+          </span>
         </span>
         <div className="min-w-0">
           <p className="text-[15px] font-medium text-ink-2">{t('greeting')} 👋</p>
@@ -140,7 +145,7 @@ function FocusWidget() {
   const t = useTranslations('Home');
   const items = t('focusItems').split(' · ');
   return (
-    <Widget className="col-span-4 md:col-span-3 lg:col-span-4">
+    <Widget>
       <WidgetLabel icon={<Target className="size-3.5" aria-hidden />}>{t('focus')}</WidgetLabel>
       <ul className="mt-3 flex flex-wrap gap-2">
         {items.map((item, i) => (
@@ -224,34 +229,38 @@ export function HomeScreen({ featured, all }: { featured: HomeProject[]; all: Ho
         </motion.ul>
       </section>
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate={unlocked ? 'show' : 'hidden'}
-        transition={{ delayChildren: 0.5 }}
-        className="mt-8 grid grid-cols-4 gap-3 md:grid-cols-8 md:gap-4 lg:grid-cols-12"
-      >
-        <ClockWidget className="col-span-4 md:col-span-5 lg:col-span-4" />
-        <Widget className="col-span-4 p-0 sm:p-0 md:col-span-8 lg:col-span-4 lg:order-last">
-          <button
-            type="button"
-            onClick={() => openPanel('stack')}
-            className="relative block w-full p-4 text-left sm:p-5"
-          >
-            <span className="flex items-center justify-between">
-              <WidgetLabel icon={<Layers className="size-3.5" aria-hidden />}>{t('stack')}</WidgetLabel>
-              <span className="flex items-center gap-0.5 text-[12.5px] font-semibold text-brand">
-                {t('viewAll')}
-                <ChevronRight className="size-4 transition-transform group-hover/widget:translate-x-0.5" aria-hidden />
-              </span>
-            </span>
-            <span className="mt-3 block">
-              <StackMarquee />
-            </span>
-          </button>
-        </Widget>
-        <FocusWidget />
-      </motion.div>
+      <div className="mt-8">
+        <ReorderableWidgets
+          show={unlocked}
+          className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3"
+          items={[
+            { id: 'clock', node: <ClockWidget /> },
+            { id: 'focus', node: <FocusWidget /> },
+            {
+              id: 'stack',
+              node: (
+                <Widget>
+                  <button type="button" onClick={() => openPanel('stack')} className="relative block w-full text-left">
+                    <span className="flex items-center justify-between">
+                      <WidgetLabel icon={<Layers className="size-3.5" aria-hidden />}>{t('stack')}</WidgetLabel>
+                      <span className="flex items-center gap-0.5 text-[12.5px] font-semibold text-brand">
+                        {t('viewAll')}
+                        <ChevronRight
+                          className="size-4 transition-transform group-hover/widget:translate-x-0.5"
+                          aria-hidden
+                        />
+                      </span>
+                    </span>
+                    <span className="mt-3 block">
+                      <StackMarquee />
+                    </span>
+                  </button>
+                </Widget>
+              ),
+            },
+          ]}
+        />
+      </div>
     </main>
   );
 }

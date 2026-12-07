@@ -71,7 +71,8 @@ export default async function Layout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <Script id="google-tag-manager" strategy="afterInteractive">
+        {/* lazyOnload: GTM + gtag weigh ~300 KB and ran long tasks during hydration */}
+        <Script id="google-tag-manager" strategy="lazyOnload">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -82,7 +83,7 @@ export default async function Layout({
         </Script>
         <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
         <noscript>
-          <style>{'.lockscreen{display:none!important}'}</style>
+          <style>{'.lockscreen{display:none!important}.os-content{visibility:visible!important}'}</style>
         </noscript>
         <link rel="icon" href="/favicon.ico" />
         <meta name="theme-color" content="#05060a" media="(prefers-color-scheme: dark)" />
@@ -115,8 +116,10 @@ export default async function Layout({
         >
           <NextIntlClientProvider>
             <OSProvider>
-              <Wallpaper />
-              {children}
+              <div className="os-content">
+                <Wallpaper />
+                {children}
+              </div>
               <OSChrome />
             </OSProvider>
           </NextIntlClientProvider>

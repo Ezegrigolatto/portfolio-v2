@@ -96,7 +96,8 @@
     "basedIn": "Argentina",
     "focus": "Foco",
     "focusItems": "Agentes LLM · RAG · Visión por computadora · Python · TypeScript · React",
-    "viewAll": "Ver todo"
+    "viewAll": "Ver todo",
+    "reorder": "Arrastra para reordenar"
   },
   "Apps": {
     "title": "Apps",

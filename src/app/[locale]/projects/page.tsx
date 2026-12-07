@@ -38,8 +38,8 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
 
   return (
     <Screen>
-      <AppWindow title={t('title')} backLabel={tn('home')}>
-        <header className="pb-4 pt-1">
+      <AppWindow title={t('title')} backLabel={tn('home')} fill>
+        <header className="shrink-0 pb-4 pt-1">
           <h1 className="font-display text-[40px] font-semibold leading-none tracking-[-0.03em] text-ink">{t('title')}</h1>
           <p className="mt-2 text-[15px] text-ink-2">{t('subtitle', { count: projects.length })}</p>
         </header>

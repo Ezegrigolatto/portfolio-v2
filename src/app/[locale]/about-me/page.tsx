@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Award, Dumbbell, Gamepad2, GraduationCap, Languages, Telescope } from 'lucide-react';
 import { AppWindow, Group, Row, Screen } from '@/components/os/app-window';
@@ -44,8 +45,7 @@ export default async function AboutMePage({ params }: { params: Promise<{ locale
         <header className="flex flex-col items-center pb-2 pt-2 text-center">
           <span className="relative">
             <span className="absolute -inset-6 rounded-full bg-[conic-gradient(from_90deg,#0a59f7,#ff2d87,#ffb300,#00d1ff,#0a59f7)] opacity-40 blur-2xl motion-safe:animate-[spin_14s_linear_infinite]" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/avatar/my-avatar.png"
               alt="Ezequiel Grigolatto"
               width={112}
