@@ -96,7 +96,8 @@
     "basedIn": "Argentina",
     "focus": "Focus",
     "focusItems": "LLM agents · RAG · Computer vision · Python · TypeScript · React",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "reorder": "Drag to reorder"
   },
   "Apps": {
     "title": "Apps",

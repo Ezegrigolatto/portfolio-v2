@@ -2,14 +2,15 @@
 
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { cn } from '@/utils/twMerge';
+import { useGrabHandle } from './reorderable-widgets';
 
 export const widgetVariants = {
-  hidden: { opacity: 0, y: 28, scale: 0.94, filter: 'blur(8px)' },
+  // transform + opacity only: both run on the compositor, a filter animation would repaint every frame
+  hidden: { opacity: 0, y: 28, scale: 0.94 },
   show: {
     opacity: 1,
     y: 0,
     scale: 1,
-    filter: 'blur(0px)',
     transition: { type: 'spring' as const, bounce: 0.22, duration: 0.8 },
   },
 };
@@ -38,6 +39,7 @@ export function Widget({
       `radial-gradient(420px circle at ${x * 100}% ${y * 100}%, rgb(255 255 255 / 0.12), transparent 60%)`
   );
   const Comp = motion[as];
+  const grab = useGrabHandle();
 
   return (
     <Comp
@@ -53,7 +55,7 @@ export function Widget({
         my.set(0.5);
       }}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      className={cn('tile group/widget relative overflow-hidden p-4 sm:p-5', className)}
+      className={cn('tile group/widget relative overflow-hidden p-4 sm:p-5', className, grab && 'h-full pt-10 sm:pt-10')}
     >
       {spotlight && (
         <motion.span
@@ -62,6 +64,7 @@ export function Widget({
           style={{ background: bg }}
         />
       )}
+      {grab}
       {children}
     </Comp>
   );
