@@ -1,11 +1,15 @@
 'use client';
 
+import Image from 'next/image';
 import { animate, motion, useMotionValue, useTransform, type PanInfo } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronUp, Lock } from 'lucide-react';
 import { formatDate, formatTime, useNow } from './clock';
 import { useOS } from './os-provider';
+
+/** Writes the current time/date into the server-rendered clock before first paint. */
+const PREFILL_CLOCK = `(function(){try{var d=new Date(),l=document.documentElement.lang||'en',t=document.querySelector('[data-lock-time]'),a=document.querySelector('[data-lock-date]');if(t)t.textContent=new Intl.DateTimeFormat(l,{hour:'2-digit',minute:'2-digit',hour12:false}).format(d);if(a)a.textContent=new Intl.DateTimeFormat(l,{weekday:'long',day:'numeric',month:'long'}).format(d);}catch(e){}})();`;
 
 /**
  * First-visit lock screen. Doubles as the initial loading state:
@@ -15,13 +19,19 @@ export function LockScreen() {
   const t = useTranslations('Lock');
   const locale = useLocale();
   const now = useNow('second');
+  // Start from what the pre-paint script already wrote, so hydration matches the DOM and React
+  // doesn't rewrite the (LCP) clock text until the minute actually changes.
+  const [prefilled] = useState(() => ({
+    time: typeof document === 'undefined' ? null : document.querySelector('[data-lock-time]')?.textContent,
+    date: typeof document === 'undefined' ? null : document.querySelector('[data-lock-date]')?.textContent,
+  }));
   const { unlocked, unlock } = useOS();
   const [leaving, setLeaving] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const y = useMotionValue(0);
   const opacity = useTransform(y, [-420, 0], [0, 1]);
   const scale = useTransform(y, [-420, 0], [0.92, 1]);
-  const blur = useTransform(y, [-420, 0], ['blur(12px)', 'blur(0px)']);
+  // no filter at rest (even blur(0px) costs a compositing pass); blur only while swiping away
+  const blur = useTransform(y, (v) => (v > -4 ? 'none' : `blur(${Math.min(12, (-v / 420) * 12).toFixed(1)}px)`));
   const leavingRef = useRef(false);
 
   const leave = useCallback(
@@ -29,6 +39,8 @@ export function LockScreen() {
       if (leavingRef.current) return;
       leavingRef.current = true;
       setLeaving(true);
+      // let the page paint underneath while the lock screen slides away
+      document.documentElement.setAttribute('data-revealing', '');
       animate(y, -window.innerHeight, {
         type: 'spring',
         bounce: 0,
@@ -39,10 +51,6 @@ export function LockScreen() {
     },
     [unlock, y]
   );
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (unlocked) return;
@@ -76,9 +84,10 @@ export function LockScreen() {
     >
       {/* own wallpaper so the home screen stays hidden underneath */}
       <div className="absolute inset-0 bg-[#070814]" aria-hidden>
-        <div className="absolute -left-[20vmax] -top-[20vmax] size-[80vmax] rounded-full bg-[radial-gradient(circle,#1c3cff_0%,transparent_62%)] opacity-80 blur-3xl motion-safe:animate-[drift-1_30s_ease-in-out_infinite_alternate]" />
-        <div className="absolute -right-[25vmax] top-[10vmax] size-[70vmax] rounded-full bg-[radial-gradient(circle,#c0267f_0%,transparent_62%)] opacity-70 blur-3xl motion-safe:animate-[drift-2_36s_ease-in-out_infinite_alternate]" />
-        <div className="absolute -bottom-[35vmax] left-[5vmax] size-[75vmax] rounded-full bg-[radial-gradient(circle,#0b8f8a_0%,transparent_62%)] opacity-70 blur-3xl motion-safe:animate-[drift-3_40s_ease-in-out_infinite_alternate]" />
+        {/* soft radial gradients, no filter blur; they only drift on desktop pointers */}
+        <div className="absolute -left-[20vmax] -top-[20vmax] size-[80vmax] rounded-full bg-[radial-gradient(circle,#1c3cff_0%,transparent_68%)] opacity-80 lg:motion-safe:animate-[drift-1_30s_ease-in-out_infinite_alternate]" />
+        <div className="absolute -right-[25vmax] top-[10vmax] size-[70vmax] rounded-full bg-[radial-gradient(circle,#c0267f_0%,transparent_68%)] opacity-70 lg:motion-safe:animate-[drift-2_36s_ease-in-out_infinite_alternate]" />
+        <div className="absolute -bottom-[35vmax] left-[5vmax] size-[75vmax] rounded-full bg-[radial-gradient(circle,#0b8f8a_0%,transparent_68%)] opacity-70 lg:motion-safe:animate-[drift-3_40s_ease-in-out_infinite_alternate]" />
         <div className="absolute inset-0 bg-black/20" />
       </div>
 
@@ -95,22 +104,19 @@ export function LockScreen() {
           <Lock className="size-4" aria-hidden />
         </motion.span>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
-          animate={mounted ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-          transition={{ type: 'spring', bounce: 0, duration: 0.9 }}
+        {/* Visible from the very first paint (it is the LCP element): the inline script below fills in
+            the real time before React hydrates, and suppressHydrationWarning lets React adopt it. */}
+        <p
+          data-lock-time
+          suppressHydrationWarning
           className="font-display tabular text-[clamp(88px,26vw,168px)] font-extralight leading-[0.9] tracking-[-0.04em]"
         >
-          {formatTime(now, locale)}
-        </motion.p>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={mounted ? { opacity: 0.85 } : {}}
-          transition={{ delay: 0.25, duration: 0.6 }}
-          className="mt-3 text-lg font-medium first-letter:uppercase"
-        >
-          {formatDate(now, locale)}
-        </motion.p>
+          {now ? formatTime(now, locale) : (prefilled.time ?? formatTime(null, locale))}
+        </p>
+        <p data-lock-date suppressHydrationWarning className="mt-3 text-lg font-medium opacity-85 first-letter:uppercase">
+          {now ? formatDate(now, locale) : (prefilled.date ?? formatDate(null, locale))}
+        </p>
+        <script dangerouslySetInnerHTML={{ __html: PREFILL_CLOCK }} />
 
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.96 }}
@@ -118,10 +124,12 @@ export function LockScreen() {
           transition={{ delay: 0.45, type: 'spring', bounce: 0.2, duration: 0.8 }}
           className="mt-[8vh] flex w-full max-w-sm items-center gap-3 rounded-[24px] border border-white/15 bg-white/10 p-3.5 backdrop-blur-2xl"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/images/avatar/my-avatar.png"
             alt=""
+            width={48}
+            height={48}
+            priority
             className="size-12 rounded-full object-cover ring-2 ring-white/30"
             draggable={false}
           />

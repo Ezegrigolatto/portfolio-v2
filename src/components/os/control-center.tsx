@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
@@ -203,8 +204,7 @@ export function ControlCenter() {
           className="glass-strong press flex items-center gap-3 rounded-[22px] p-3"
         >
           <span className="relative size-12 shrink-0 overflow-hidden rounded-[14px] bg-gradient-to-br from-brand to-[#5b2bff]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/avatar/my-avatar.png" alt="" className="size-full object-cover" />
+            <Image src="/images/avatar/my-avatar.png" alt="" width={48} height={48} className="size-full object-cover" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[12px] text-ink-3">{t('nowWorking')}</span>
